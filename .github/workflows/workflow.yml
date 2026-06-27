@@ -1,0 +1,22 @@
+name: CI_CD
+
+on:
+  workflow_dispatch:
+  push:
+      branches:
+        - 'main'
+        - 'feature/*'
+
+jobs:
+  unit_test:
+    name: Unit Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+      
+      - name: Set up NodeJS
+        uses: actions/setup-node@v6
+      
+      - name: Unit test
+        run: npm run test
