@@ -17,6 +17,9 @@ jobs:
       
       - name: Set up NodeJS
         uses: actions/setup-node@v6
+
+      - name: Install Dependencies
+        run: npm install
       
       - name: Unit test
         run: npm run test
